@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>מגזין יה״ב | אסטרטגיה, חוסן וטכנולוגיה בשירות מערך הסייבר הממשלתי</title>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #0b1528;
+      --deep:   #0d1e3a;
+      --mid:    #112244;
+      --teal:   #00c2b4;
+      --cyan:   #38d9e8;
+      --gold:   #f0c040;
+      --light:  #e8eef8;
+      --muted:  #9baac4;
+      --white:  #ffffff;
+      --red:    #e04560;
+      --border: rgba(0,194,180,0.18);
+      --shadow: 0 8px 40px rgba(0,0,0,0.45);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Assistant', 'Segoe UI', Arial, sans-serif;
+      background: var(--navy);
+      color: var(--light);
+      line-height: 1.75;
+      font-size: 17px;
+    }
+
+    /* ===== MASTHEAD ===== */
+    .masthead {
+      background: linear-gradient(135deg, #060e1e 0%, var(--deep) 60%, #0a2040 100%);
+      border-bottom: 3px solid var(--teal);
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .masthead::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 80% 50%, rgba(0,194,180,0.08) 0%, transparent 60%),
+        repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(0,194,180,0.04) 40px),
+        repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(0,194,180,0.04) 40px);
+    }
+    .masthead-inner {
+      position: relative;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 48px 32px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+    .brand { flex: 1; }
+    .brand-tag {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 10px;
+    }
+    .brand-logo {
+      font-size: 68px;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--white);
+      letter-spacing: -2px;
+    }
+    .brand-logo span { color: var(--teal); }
+    .brand-sub {
+      font-size: 15px;
+      color: var(--muted);
+      margin-top: 10px;
+      max-width: 480px;
+    }
+    .masthead-meta {
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .issue-badge {
+      background: var(--teal);
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 13px;
+      padding: 6px 16px;
+      border-radius: 20px;
+      letter-spacing: 1px;
+    }
+    .issue-date {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .audience-badge {
+      border: 1px solid var(--border);
+      color: var(--cyan);
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 4px;
+    }
+
+    /* ===== TICKER ===== */
+    .ticker {
+      background: var(--teal);
+      color: var(--navy);
+      padding: 9px 0;
+      font-size: 13px;
+      font-weight: 700;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .ticker-inner {
+      display: inline-block;
+      padding-right: 100%;
+      animation: ticker 30s linear infinite;
+    }
+    .ticker-inner span { margin: 0 48px; }
+    @keyframes ticker {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* ===== TABLE OF CONTENTS ===== */
+    .toc-section {
+      background: var(--deep);
+      border-bottom: 1px solid var(--border);
+    }
+    .toc-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 32px;
+    }
+    .toc-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: var(--teal);
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+    }
+    .toc-item {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 16px;
+      text-decoration: none;
+      color: var(--light);
+      transition: all 0.25s ease;
+      display: block;
+    }
+    .toc-item:hover {
+      background: rgba(0,194,180,0.12);
+      border-color: var(--teal);
+      transform: translateY(-3px);
+    }
+    .toc-num {
+      font-size: 28px;
+      font-weight: 800;
+      color: rgba(0,194,180,0.25);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .toc-icon { font-size: 20px; margin-bottom: 6px; }
+    .toc-label { font-size: 13px; font-weight: 600; line-height: 1.4; color: var(--light); }
+
+    /* ===== FEATURED / HERO ARTICLE ===== */
+    .hero-section {
+      max-width: 1100px;
+      margin: 56px auto 0;
+      padding: 0 32px;
+    }
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 32px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .article-hero {
+      display: block;
+      background: var(--mid);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+    .article-hero-image {
+      position: relative;
+      width: 100%;
+      height: 320px;
+      overflow: hidden;
+    }
+    .article-hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+    .article-hero-image::after { display: none; }
+    .article-hero-content {
+      padding: 44px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+    .article-hero--flipped {
+      display: block;
+    }
+    .article-hero--flipped .article-hero-image::after { display: none; }
+
+    .art-category {
+      display: inline-block;
+      background: var(--teal);
+      color: var(--navy);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 3px;
+      margin-bottom: 18px;
+    }
+    .art-category.red    { background: var(--red); color: var(--white); }
+    .art-category.gold   { background: var(--gold); color: var(--navy); }
+    .art-category.cyan   { background: var(--cyan); color: var(--navy); }
+    .art-category.purple { background: #7c5cbf; color: var(--white); }
+
+    .article-hero h1 {
+      font-size: 36px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--white);
+      margin-bottom: 20px;
+    }
+    .article-hero .lead {
+      font-size: 16px;
+      color: var(--muted);
+      margin-bottom: 28px;
+      line-height: 1.7;
+    }
+    .article-hero p {
+      font-size: 15px;
+      color: var(--light);
+      line-height: 1.8;
+      margin-bottom: 14px;
+    }
+
+    .highlight-box {
+      background: rgba(0,194,180,0.1);
+      border-right: 4px solid var(--teal);
+      border-radius: 0 8px 8px 0;
+      padding: 16px 20px;
+      margin: 20px 0;
+      font-size: 14px;
+      color: var(--cyan);
+    }
+    .highlight-box strong { color: var(--white); display: block; margin-bottom: 4px; }
+
+    .levels-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 24px 0;
+    }
+    .level-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      text-align: center;
+    }
+    .level-card .lnum {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--teal);
+      line-height: 1;
+    }
+    .level-card .ltitle {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* ===== GRID ARTICLES ===== */
+    .articles-grid-section {
+      max-width: 1100px;
+      margin: 60px auto 0;
+      padding: 0 32px;
+    }
+    .articles-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+    .article-card {
+      background: var(--mid);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+    .article-card-image {
+      position: relative;
+      height: 220px;
+      overflow: hidden;
+    }
+    .article-card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+      display: block;
+    }
+    .article-card:hover .article-card-image img { transform: scale(1.04); }
+    .article-card-body {
+      padding: 28px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .article-card h2 {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.3;
+      margin-bottom: 14px;
+    }
+    .article-card p {
+      font-size: 14.5px;
+      color: var(--light);
+      line-height: 1.8;
+      margin-bottom: 12px;
+    }
+    .article-card .lead {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    /* ===== THREAT ARTICLE (full-width dark) ===== */
+    .threat-section {
+      max-width: 1100px;
+      margin: 60px auto 0;
+      padding: 0 32px;
+    }
+    .article-threat {
+      background: linear-gradient(135deg, #1a0818, #1a0a20, #0d1630);
+      border: 1px solid rgba(224,69,96,0.3);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 60px rgba(224,69,96,0.15);
+    }
+    .threat-top {
+      display: block;
+    }
+    .threat-content {
+      padding: 44px 44px;
+    }
+    .threat-content h2 {
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 16px;
+      line-height: 1.25;
+    }
+    .threat-content .lead {
+      font-size: 15.5px;
+      color: #c8b0c0;
+      margin-bottom: 24px;
+      line-height: 1.75;
+    }
+    .threat-content p {
+      font-size: 14.5px;
+      color: var(--light);
+      line-height: 1.8;
+      margin-bottom: 14px;
+    }
+    .threat-image {
+      width: 100%;
+      height: 300px;
+      overflow: hidden;
+      position: relative;
+    }
+    .threat-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+    .threat-image::after { display: none; }
+
+    .campaign-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 28px;
+      padding: 0 44px 44px;
+    }
+    .campaign-card {
+      background: rgba(255,255,255,0.04);
+      border-radius: 10px;
+      padding: 22px;
+      border-top: 3px solid var(--red);
+    }
+    .campaign-card.blue { border-top-color: var(--cyan); }
+    .campaign-card h3 {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--red);
+      margin-bottom: 10px;
+      font-family: monospace;
+      letter-spacing: 1px;
+    }
+    .campaign-card.blue h3 { color: var(--cyan); }
+    .campaign-card p { font-size: 13.5px; color: var(--muted); line-height: 1.7; margin-bottom: 10px; }
+    .threat-tag {
+      display: inline-block;
+      background: rgba(224,69,96,0.15);
+      color: var(--red);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 3px;
+      margin: 2px 2px 2px 0;
+    }
+    .threat-tag.blue { background: rgba(56,217,232,0.1); color: var(--cyan); }
+
+    /* ===== TRAINING SECTION ===== */
+    .training-section {
+      max-width: 1100px;
+      margin: 60px auto 0;
+      padding: 0 32px;
+    }
+    .article-training {
+      background: var(--mid);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      display: block;
+    }
+    .training-content {
+      padding: 44px;
+    }
+    .training-content h2 {
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+    .training-content .lead {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 32px;
+    }
+    .training-events {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .event-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 18px 20px;
+      background: rgba(255,255,255,0.04);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      transition: border-color 0.2s;
+    }
+    .event-row:hover { border-color: var(--teal); }
+    .event-date {
+      background: var(--teal);
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 13px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      white-space: nowrap;
+      min-width: 72px;
+      text-align: center;
+      line-height: 1.3;
+    }
+    .event-info h4 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+    .event-info p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .training-image {
+      width: 100%;
+      height: 300px;
+      overflow: hidden;
+      position: relative;
+    }
+    .training-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+    .training-image::after { display: none; }
+
+    .cta-banner {
+      background: linear-gradient(120deg, rgba(0,194,180,0.12), rgba(56,217,232,0.06));
+      border: 1px solid var(--teal);
+      border-radius: 10px;
+      padding: 18px 22px;
+      margin-top: 24px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .cta-banner .icon { font-size: 28px; }
+    .cta-banner p { font-size: 14px; color: var(--cyan); line-height: 1.5; }
+    .cta-banner strong { color: var(--white); }
+
+    /* ===== INFO CARDS ===== */
+    .info-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 24px;
+    }
+    .info-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      text-align: center;
+    }
+    .info-card .ic-icon { font-size: 26px; margin-bottom: 8px; }
+    .info-card .ic-title { font-size: 13px; font-weight: 700; color: var(--white); margin-bottom: 4px; }
+    .info-card .ic-sub { font-size: 12px; color: var(--muted); }
+
+    .checklist { list-style: none; margin: 16px 0; }
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--light);
+      margin-bottom: 10px;
+      line-height: 1.6;
+    }
+    .checklist li::before {
+      content: '✓';
+      color: var(--teal);
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* ===== FOOTER ===== */
+    .magazine-footer {
+      max-width: 1100px;
+      margin: 70px auto 0;
+      padding: 0 32px 60px;
+      border-top: 1px solid var(--border);
+    }
+    .footer-inner {
+      padding-top: 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .footer-brand { font-size: 22px; font-weight: 800; color: var(--white); }
+    .footer-brand span { color: var(--teal); }
+    .footer-text { font-size: 12px; color: var(--muted); line-height: 1.7; max-width: 420px; }
+    .footer-copy { font-size: 11px; color: rgba(155,170,196,0.5); margin-top: 24px; text-align: center; }
+
+    /* ===== DIVIDER ===== */
+    .divider {
+      max-width: 1100px;
+      margin: 64px auto 0;
+      padding: 0 32px;
+      border: none;
+      border-top: 1px solid var(--border);
+    }
+    .article-number {
+      background: var(--teal);
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 11px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: 10px;
+    }
+
+    /* ===== COVER PAGE ===== */
+    .cover-page {
+      position: relative;
+      width: 100%;
+      min-height: 680px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: #060c18;
+    }
+    .cover-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://skyagent-artifacts.skywork.ai/image/4b6a6e81-142e-454a-bbc6-ce4311f7d461/2df16d0d-affd-4f18-b706-b58f26fba74d/prod_agent_4b6a6e81-142e-454a-bbc6-ce4311f7d461/article1_cloud_2.png');
+      background-size: cover;
+      background-position: center 30%;
+      filter: brightness(0.38) saturate(1.2);
+    }
+    .cover-bg::after {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(to left,  rgba(0,0,0,0.0) 0%, rgba(6,12,24,0.55) 55%, rgba(6,12,24,0.97) 100%),
+        linear-gradient(to top,   rgba(6,12,24,1)  0%, rgba(6,12,24,0.0) 45%),
+        linear-gradient(to bottom,rgba(6,12,24,0.85) 0%, rgba(6,12,24,0.0) 18%);
+    }
+    /* animated circuit grid overlay */
+    .cover-grid {
+      position: absolute; inset: 0;
+      background-image:
+        repeating-linear-gradient(0deg,   transparent, transparent 59px, rgba(0,194,180,0.055) 60px),
+        repeating-linear-gradient(90deg,  transparent, transparent 59px, rgba(0,194,180,0.055) 60px);
+      animation: gridPulse 6s ease-in-out infinite alternate;
+    }
+    @keyframes gridPulse {
+      0%   { opacity: 0.6; }
+      100% { opacity: 1.0; }
+    }
+    /* glowing orbs */
+    .cover-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      pointer-events: none;
+    }
+    .cover-orb-1 {
+      width: 520px; height: 520px;
+      background: radial-gradient(circle, rgba(0,194,180,0.22) 0%, transparent 70%);
+      top: -80px; right: -80px;
+      animation: orbFloat1 8s ease-in-out infinite alternate;
+    }
+    .cover-orb-2 {
+      width: 380px; height: 380px;
+      background: radial-gradient(circle, rgba(56,80,220,0.18) 0%, transparent 70%);
+      bottom: 60px; left: 40px;
+      animation: orbFloat2 10s ease-in-out infinite alternate;
+    }
+    @keyframes orbFloat1 { 0%{transform:translate(0,0);} 100%{transform:translate(-30px,40px);} }
+    @keyframes orbFloat2 { 0%{transform:translate(0,0);} 100%{transform:translate(20px,-30px);} }
+
+    /* top bar */
+    .cover-topbar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 52px;
+      border-bottom: 1px solid rgba(0,194,180,0.18);
+      backdrop-filter: blur(4px);
+    }
+    .cover-topbar-logo {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      color: var(--teal);
+      text-transform: uppercase;
+    }
+    .cover-topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .cover-issue-pill {
+      background: rgba(0,194,180,0.15);
+      border: 1px solid rgba(0,194,180,0.4);
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 16px;
+      border-radius: 20px;
+      letter-spacing: 1px;
+    }
+    .cover-classified {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: rgba(155,170,196,0.6);
+      border: 1px solid rgba(155,170,196,0.2);
+      padding: 4px 12px;
+      border-radius: 3px;
+    }
+
+    /* main cover body */
+    .cover-body {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      padding: 60px 52px;
+      gap: 0;
+    }
+    .cover-main {
+      flex: 1;
+      max-width: 640px;
+    }
+    .cover-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .cover-eyebrow-line {
+      width: 40px; height: 2px;
+      background: var(--teal);
+    }
+    .cover-eyebrow-text {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: var(--teal);
+      text-transform: uppercase;
+    }
+    .cover-title {
+      font-size: clamp(80px, 12vw, 132px);
+      font-weight: 800;
+      line-height: 0.9;
+      color: var(--white);
+      letter-spacing: -4px;
+      margin-bottom: 0;
+    }
+    .cover-title .quot { color: var(--teal); }
+    .cover-title-sub {
+      font-size: clamp(13px, 2vw, 17px);
+      color: var(--muted);
+      margin-top: 22px;
+      line-height: 1.6;
+      max-width: 480px;
+      border-right: 3px solid var(--teal);
+      padding-right: 18px;
+    }
+
+    /* cover teaser strip */
+    .cover-teasers {
+      position: relative;
+      margin-top: 52px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      border: 1px solid rgba(0,194,180,0.18);
+      border-radius: 12px;
+      overflow: hidden;
+      backdrop-filter: blur(8px);
+      background: rgba(10,20,40,0.55);
+      max-width: 560px;
+    }
+    .cover-teaser-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 20px;
+      border-bottom: 1px solid rgba(0,194,180,0.1);
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .cover-teaser-row:last-child { border-bottom: none; }
+    .cover-teaser-row:hover { background: rgba(0,194,180,0.08); }
+    .cover-teaser-num {
+      font-size: 22px;
+      font-weight: 800;
+      color: rgba(0,194,180,0.3);
+      min-width: 36px;
+      line-height: 1;
+    }
+    .cover-teaser-icon { font-size: 18px; min-width: 24px; text-align: center; }
+    .cover-teaser-info { flex: 1; }
+    .cover-teaser-info strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 2px;
+    }
+    .cover-teaser-info span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .cover-teaser-arrow { color: var(--teal); font-size: 14px; opacity: 0.6; }
+
+    /* cover right panel */
+    .cover-panel {
+      width: 300px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 24px;
+      padding-right: 0;
+    }
+    .cover-stat-block {
+      text-align: center;
+      padding: 22px 28px;
+      background: rgba(0,194,180,0.07);
+      border: 1px solid rgba(0,194,180,0.22);
+      border-radius: 12px;
+      width: 100%;
+      backdrop-filter: blur(6px);
+    }
+    .cover-stat-num {
+      font-size: 52px;
+      font-weight: 800;
+      color: var(--teal);
+      line-height: 1;
+    }
+    .cover-stat-label { font-size: 13px; color: var(--muted); margin-top: 6px; }
+
+    /* cover bottom bar */
+    .cover-bottombar {
+      position: relative;
+      padding: 20px 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid rgba(0,194,180,0.12);
+      backdrop-filter: blur(4px);
+    }
+    .cover-audience {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .cover-audience::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--teal);
+      flex-shrink: 0;
+      box-shadow: 0 0 8px var(--teal);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 1; }
+      50%      { opacity: 0.3; }
+    }
+    .cover-scroll {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      animation: scrollBounce 2s ease-in-out infinite;
+    }
+    @keyframes scrollBounce {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(5px); }
+    }
+
+    /* ===== RICH TOC PAGE ===== */
+    .toc-page {
+      background: var(--deep);
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .toc-page::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 340px; height: 340px;
+      background: radial-gradient(circle, rgba(0,194,180,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .toc-page-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 64px 48px;
+    }
+    .toc-page-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 56px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .toc-page-title-area {}
+    .toc-page-overline {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      color: var(--teal);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .toc-page-title {
+      font-size: 42px;
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.1;
+    }
+    .toc-page-issue {
+      text-align: left;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+    .toc-page-issue strong { color: var(--white); display: block; font-size: 16px; }
+
+    /* TOC entries */
+    .toc-entries {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .toc-entry {
+      display: grid;
+      grid-template-columns: 64px 180px 1fr 140px;
+      align-items: center;
+      gap: 28px;
+      padding: 28px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.22s ease;
+      position: relative;
+    }
+    .toc-entry:first-child { padding-top: 0; }
+    .toc-entry:last-child  { border-bottom: none; }
+    .toc-entry:hover { background: transparent; }
+    .toc-entry:hover .toc-entry-num { color: var(--teal); }
+    .toc-entry:hover .toc-entry-thumb img { transform: scale(1.06); }
+    .toc-entry:hover .toc-entry-title { color: var(--teal); }
+    .toc-entry-num {
+      font-size: 52px;
+      font-weight: 800;
+      color: rgba(255,255,255,0.07);
+      line-height: 1;
+      transition: color 0.22s;
+      text-align: center;
+    }
+    .toc-entry-thumb {
+      width: 180px;
+      height: 108px;
+      border-radius: 8px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+    .toc-entry-thumb img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .toc-entry-body {}
+    .toc-entry-cat {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 10px;
+    }
+    .toc-entry-cat.red    { color: var(--red); }
+    .toc-entry-cat.gold   { color: var(--gold); }
+    .toc-entry-cat.cyan   { color: var(--cyan); }
+    .toc-entry-cat.purple { color: #a585e0; }
+    .toc-entry-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.3;
+      margin-bottom: 8px;
+      transition: color 0.22s;
+    }
+    .toc-entry-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+    .toc-entry-cta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+    .toc-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--teal);
+      border: 1px solid rgba(0,194,180,0.35);
+      border-radius: 20px;
+      padding: 6px 16px;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+    .toc-entry:hover .toc-cta-btn {
+      background: var(--teal);
+      color: var(--navy);
+    }
+    .toc-cta-btn.red    { color: var(--red);    border-color: rgba(224,69,96,0.35); }
+    .toc-cta-btn.gold   { color: var(--gold);   border-color: rgba(240,192,64,0.35); }
+    .toc-cta-btn.cyan   { color: var(--cyan);   border-color: rgba(56,217,232,0.35); }
+    .toc-cta-btn.purple { color: #a585e0; border-color: rgba(165,133,224,0.35); }
+    .toc-entry:hover .toc-cta-btn.red    { background: var(--red);    color: #fff; }
+    .toc-entry:hover .toc-cta-btn.gold   { background: var(--gold);   color: var(--navy); }
+    .toc-entry:hover .toc-cta-btn.cyan   { background: var(--cyan);   color: var(--navy); }
+    .toc-entry:hover .toc-cta-btn.purple { background: #a585e0; color: #fff; }
+    .toc-read-time {
+      font-size: 11px;
+      color: rgba(155,170,196,0.5);
+    }
+
+    @media (max-width: 900px) {
+      .article-hero, .threat-top, .article-training { grid-template-columns: 1fr; }
+      .article-hero-image, .threat-image, .training-image { height: 260px; }
+      .articles-grid, .toc-grid, .campaign-grid, .levels-row { grid-template-columns: 1fr 1fr; }
+      .cover-body { flex-direction: column; }
+      .cover-panel { width: 100%; flex-direction: row; flex-wrap: wrap; }
+      .cover-topbar, .cover-body, .cover-bottombar { padding-inline: 28px; }
+      .toc-entry { grid-template-columns: 40px 140px 1fr; }
+      .toc-entry-cta { display: none; }
+    }
+    @media (max-width: 600px) {
+      .cover-title { font-size: 72px; letter-spacing: -2px; }
+      .articles-grid, .toc-grid, .campaign-grid, .levels-row, .info-cards { grid-template-columns: 1fr; }
+      .toc-entry { grid-template-columns: 36px 1fr; }
+      .toc-entry-thumb { display: none; }
+      .toc-page-header { flex-direction: column; gap: 16px; align-items: flex-start; }
+    }
+
+    /* ===== PRINT / PDF ===== */
+    @media print {
+      @page { size: A4; margin: 10mm 12mm; }
+
+      html, body {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        width: 100% !important;
+        overflow-x: hidden !important;
+      }
+      /* Full-width containers */
+      .masthead-inner, .toc-page-inner, .hero-section,
+      .articles-grid-section, .threat-section, .training-section,
+      .magazine-footer, .toc-inner, .divider {
+        max-width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+      }
+      /* Hide dynamic elements */
+      .ticker, .cover-grid, .cover-orb, .cover-scroll { display: none !important; }
+      /* Cover */
+      .cover-topbar, .cover-body, .cover-bottombar { padding-inline: 28px !important; }
+      /* No page-break inside cards */
+      .article-hero, .article-card, .campaign-card, .event-row, .toc-entry {
+        page-break-inside: avoid; break-inside: avoid;
+      }
+      /* TOC: hide CTA */
+      .toc-entry-cta { display: none !important; }
+      .toc-entry { grid-template-columns: 48px 140px 1fr !important; }
+      /* All elements stay within bounds */
+      * { max-width: 100% !important; box-sizing: border-box !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== COVER PAGE ===== -->
+<div class="cover-page">
+  <!-- background layers -->
+  <div class="cover-bg"></div>
+  <div class="cover-grid"></div>
+  <div class="cover-orb cover-orb-1"></div>
+  <div class="cover-orb cover-orb-2"></div>
+
+  <!-- top bar -->
+  <div class="cover-topbar">
+    <div class="cover-topbar-logo">היחידה להגנת הסייבר בממשלה &nbsp;·&nbsp; יה&quot;ב</div>
+    <div class="cover-topbar-right">
+      <span class="cover-issue-pill">גיליון מיוחד · יוני 2026</span>
+      <span class="cover-classified">INTERNAL USE ONLY</span>
+    </div>
+  </div>
+
+  <!-- main body -->
+  <div class="cover-body">
+    <div class="cover-main">
+      <div class="cover-eyebrow">
+        <div class="cover-eyebrow-line"></div>
+        <div class="cover-eyebrow-text">מגזין קהילת הסייבר הממשלתית</div>
+      </div>
+
+      <div class="cover-title">יה<span class="quot">"</span>ב</div>
+      <div class="cover-title-sub">
+        מגזין זה מיועד לקהילת הסייבר בממשלה. מטרתו לשתף בעשייה השוטפת של יה"ב, לספק כלים מעשיים ומידע, ולהעמיק את שיתוף הפעולה בממשלה.
+      </div>
+
+    </div>
+
+
+  </div>
+
+  <!-- bottom bar -->
+  <div class="cover-bottombar">
+    <div class="cover-audience">מיועד לקהילת הסייבר הממשלתית בלבד</div>
+    <div class="cover-scroll">גלול לקריאה &nbsp; ↓</div>
+  </div>
+</div>
+
+<!-- ===== TABLE OF CONTENTS PAGE ===== -->
+<section class="toc-page">
+  <div class="toc-page-inner">
+
+    <!-- header -->
+    <div class="toc-page-header">
+      <div class="toc-page-title-area">
+        <div class="toc-page-overline">מה בגיליון</div>
+        <div class="toc-page-title">תוכן העניינים</div>
+      </div>
+      <div class="toc-page-issue">
+        <strong>יה&quot;ב | גיליון מיוחד</strong>
+        יוני 2026 &nbsp;·&nbsp; 5 כתבות
+      </div>
+    </div>
+
+    <!-- entries -->
+    <div class="toc-entries">
+
+      <!-- 01 -->
+      <a class="toc-entry" href="#article1">
+        <div class="toc-entry-num">01</div>
+        <div class="toc-entry-thumb">
+          <img src="https://skyagent-artifacts.skywork.ai/image/4b6a6e81-142e-454a-bbc6-ce4311f7d461/2df16d0d-affd-4f18-b706-b58f26fba74d/prod_agent_4b6a6e81-142e-454a-bbc6-ce4311f7d461/article1_cloud_2.png" alt="GWS" />
+        </div>
+        <div class="toc-entry-body">
+          <div class="toc-entry-cat">☁️ &nbsp; תשתית ענן</div>
+          <div class="toc-entry-title">עולים לענן בבטחה — המדריך הממשלתי ל-Google Workspace</div>
+          <div class="toc-entry-desc">מודל עבודה הדרגתי בשלוש רמות הקשחה, ניטור GSOC, כלי AI מאושרים, CASB ו-AI Firewall — כל מה שצריך לדעת לפני ואחרי ההעברה.</div>
+        </div>
+        <div class="toc-entry-cta">
+          <span class="toc-cta-btn">לקריאה ←</span>
+          <span class="toc-read-time">⏱ 4 דקות קריאה</span>
+        </div>
+      </a>
+
+      <!-- 02 -->
+      <a class="toc-entry" href="#article2">
+        <div class="toc-entry-num">02</div>
+        <div class="toc-entry-thumb">
+          <img src="https://skyagent-artifacts.skywork.ai/image/4b6a6e81-142e-454a-bbc6-ce4311f7d461/c5744280-a8df-432c-8ee1-aed656c994e9/prod_agent_4b6a6e81-142e-454a-bbc6-ce4311f7d461/article2_risk_2.png" alt="ניהול סיכונים" />
+        </div>
+        <div class="toc-entry-body">
+          <div class="toc-entry-cat gold">📊 &nbsp; ניהול סיכונים</div>
+          <div class="toc-entry-title">מדידה שמייצרת חוסן — הפלטפורמה החדשה לניהול סיכונים</div>
+          <div class="toc-entry-desc">פלטפורמה מקוונת לאיסוף נתונים אגרגטיביים, דשבורדים לאירוע אמת, ניתוח BIA ושיתוף עם יחידת CIO — תמונה הוליסטית אחת לכל המערכות.</div>
+        </div>
+        <div class="toc-entry-cta">
+          <span class="toc-cta-btn gold">לקריאה ←</span>
+          <span class="toc-read-time">⏱ 3 דקות קריאה</span>
+        </div>
+      </a>
+
+      <!-- 03 -->
+      <a class="toc-entry" href="#article3">
+        <div class="toc-entry-num">03</div>
+        <div class="toc-entry-thumb">
+          <img src="https://skyagent-artifacts.skywork.ai/image/4b6a6e81-142e-454a-bbc6-ce4311f7d461/a71ee207-feae-4cb5-b756-45282aab6964/prod_agent_4b6a6e81-142e-454a-bbc6-ce4311f7d461/article3_dpo_2.png" alt="DPO" />
+        </div>
+        <div class="toc-entry-body">
+          <div class="toc-entry-cat purple">🛡️ &nbsp; הגנת הפרטיות</div>
+          <div class="toc-entry-title">ה-DPO — שחקן החיזוק החדש שלכם להגנת המידע</div>
+          <div class="toc-entry-desc">תיקון 13 לחוק הגנת הפרטיות מחייב כל גוף ממשלתי במינוי DPO. כך תעבדו יחד, תשלבו Privacy by Design ותתאמו באירועי סייבר.</div>
+        </div>
+        <div class="toc-entry-cta">
+          <span class="toc-cta-btn purple">לקריאה ←</span>
+          <span class="toc-read-time">⏱ 3 דקות קריאה</span>
+        </div>
+      </a>
+
+      <!-- 04 -->
+      <a class="toc-entry" href="#article4">
+        <div class="toc-entry-num">04</div>
+        <div class="toc-entry-thumb">
+          <img src="https://skyagent-artifacts.skywork.ai/image/4b6a6e81-142e-454a-bbc6-ce4311f7d461/9f3a144e-e2e1-4da3-a1a0-508511a3a48c/prod_agent_4b6a6e81-142e-454a-bbc6-ce4311f7d461/article4_threat_2.png" alt="מחקר ואיומים" />
+        </div>
+        <div class="toc-entry-body">
+          <div class="toc-entry-cat red">🔍 &nbsp; מחקר ואיומים</div>
+          <div class="toc-entry-title">מודיעין מעשי ישירות למשרדכם — חזית המחקר</div>
+          <div class="toc-entry-desc">שני קמפיינים פעילים: SpearSpecter (APT42 / ריגול אירני) ו-ShadowCaptcha (WordPress / כופרה). IOCs וחוקי YARA זמינים דרך ה-SOC הממשלתי.</div>
+        </div>
+        <div class="toc-entry-cta">
+          <span class="toc-cta-btn red">לקריאה ←</span>
+          <span class="toc-read-time">⏱ 5 דקות קריאה</span>
+        </div>
+      </a>
+
+      <!-- 05 -->
+      <a class="toc-entry" href="#article5">
+        <div class="toc-entry-num">05</div>
+        <div class="toc-entry-thumb">
+          <img src="https://skyagent-artifacts.skywork.ai/image/4b6a6e81-142e-454a-bbc6-ce4311f7d461/7c37a745-8c18-4122-b1b2-070fc9b1637f/prod_agent_4b6a6e81-142e-454a-bbc6-ce4311f7d461/article5_training_2.png" alt="הכשרות" />
+        </div>
+        <div class="toc-entry-body">
+          <div class="toc-entry-cat cyan">🎓 &nbsp; פיתוח מקצועי</div>
+          <div class="toc-entry-title">פיתוח הון אנושי בסייבר בממשלה — קורסים והדרכות קרובות</div>
+          <div class="toc-entry-desc">אימון מתודולוגים (10–11.6), פורום ממוני סייבר (17.6), פורום AI וענן (8.7), וקורסי AI וסייבר במחזורים שלישיים — כל לוח הזמנים במקום אחד.</div>
+        </div>
+        <div class="toc-entry-cta">
+          <span class="toc-cta-btn cyan">לקריאה ←</span>
+          <span class="toc-read-time">⏱ 2 דקות קריאה</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== ARTICLE 1 — HERO ===== -->
+<main>
+<section id="article1" class="hero-section">
+  <div class="section-label">
+    <span class="article-number">1</span> כתבה ראשית
+  </div>
+  <article class="article-hero">
+    <div class="article-hero-content">
+      <span class="art-category">☁️ תשתית ענן</span>
+      <h1>עולים לענן בבטחה<br>המדריך הממשלתי ל-Google Workspace</h1>
+      <p class="lead">המעבר של משרדי הממשלה לסביבת GWS הוא לא רק קפיצת מדרגה טכנולוגית — אלא הזדמנות לעצב מחדש את תפיסת ההגנה על המידע הממשלתי. אנו ביה"ב רואים בכם שותפים מלאים למהלך זה.</p>
+
+      <p>גיבשנו מודל עבודה הדרגתי הבנוי משלוש רמות הקשחה, המאפשר לכל משרד להתקדם בקצב המתאים לצרכיו תוך שמירה על רמת האבטחה הנדרשת.</p>
+
+      <div class="levels-row">
+        <div class="level-card">
+          <div class="lnum">1</div>
+          <div class="ltitle">רמת ההקשחה הבסיסית</div>
+        </div>
+        <div class="level-card">
+          <div class="lnum">2</div>
+          <div class="ltitle">רמת הניטור המשולב</div>
+        </div>
+        <div class="level-card">
+          <div class="lnum">3</div>
+          <div class="ltitle">רמת ההגנה המורחבת</div>
+        </div>
+      </div>
+
+      <p>כלי ה-AI של גוגל אושרו לשימוש בגל הראשון של המשרדים, ואנו נערכים להרחיב את האישור גם ל"קומה השנייה" של ה-Drive והכלים הנלווים — מה שיאפשר להעמיק את העבודה השיתופית בסביבה זו.</p>
+
+      <div class="highlight-box">
+        <strong>תפיסת הניטור — חלוקת אחריות</strong>
+        <ul class="checklist" style="margin-top:10px;">
+          <li><strong>ברמה הרוחבית:</strong> ה-GSOC מנטר את הסביבה באמצעות פלטפורמת SecOps של גוגל — האינטגרציה המובנית לסביבת Workspace מאפשרת זיהוי אפקטיבי של אירועים חריגים.</li>
+          <li><strong>ברמה המשרדית:</strong> המשרדים ממשיכים לנהל ניטור עצמאי עבור נושאים ספציפיים לאופי פעילותם — כגון התרעות DLP (מניעת דלף מידע) וניהול אירועים מבוססי סיווג מידע משרדי.</li>
+        </ul>
+      </div>
+
+      <div class="highlight-box">
+        <strong>מעטפת הגנה משלימה</strong>
+        כלים כמו CASB ו-AI Firewall הם רכיב קריטי המאפשר את פתיחת "הקומה השנייה" והכלים המתקדמים — העובדים ממשיכים להשתמש בסביבות גוגל אישיות, ובו-זמנית מובטחת הפרדה והגנה הולמת על הסביבה הממשלתית.
+      </div>
+
+      <p>אנו מפתחים <strong>מעטפת מקצועית</strong> שתלווה את המשרדים בתהליכי ההקמה והניהול של הסביבה החדשה, במטרה לייצר למידת עמיתים ולסייע בפתרון אתגרים טכניים ואופרטיביים:</p>
+      <ul class="checklist">
+        <li>וובינרים מקצועיים ממוקדים</li>
+        <li>מפגשי שיתוף ידע וניסיון בין-משרדיים</li>
+        <li>הנחיות יישומיות לתהליך ההקמה</li>
+      </ul>
+    </div>
+    <div class="article-hero-image">
+      <img src="https://skyagent-artifacts.skywork.ai/image/4b6a6e81-142e-454a-bbc6-ce4311f7d461/2df16d0d-affd-4f18-b706-b58f26fba74d/prod_agent_4b6a6e81-142e-454a-bbc6-ce4311f7d461/article1_cloud_2.png" alt="מעבר לענן ממשלתי מאובטח" />
+    </div>
+  </article>
+</section>
+
+<!-- ===== ARTICLE 2 — STANDALONE ===== -->
+<section id="article2" class="hero-section">
+  <div class="section-label">
+    <span class="article-number">2</span> ניהול סיכונים
+  </div>
+  <article class="article-hero">
+    <div class="article-hero-content">
+      <span class="art-category gold">📊 ניהול סיכונים</span>
+      <h1>מדידה שמייצרת חוסן<br>הפלטפורמה החדשה לניהול סיכונים</h1>
+      <p class="lead">כחלק מתהליך שיפור החוסן הממשלתי, יה"ב מקדמת פיתוח פלטפורמה מקוונת למדידה והערכה. המטרה: תהליך אגרגטיבי של נתונים בתוך הממשלה שיאפשר ניתוח מגמות, צרכים ובשלות תהליכים — בראייה רוחבית לכלל הממשלה.</p>
+
+      <p>הפלטפורמה מאפשרת לכל משרד לנהל ולמדוד את נתוניו באופן יעיל עם תיעוד לאורך זמן ותמונת מצב מתעדכנת. נכון להיום, יה"ב השיקה את המערכת עם <strong>מדד יה"ב</strong> ככלי מדידה מרכזי בממשלה, ובמהלך השנה יעלו למערכת תהליכי מדידה נוספים:</p>
+
+      <ul class="checklist">
+        <li>ניהול סיכונים בשרשרת האספקה</li>
+        <li>ניתוח BIA ונכסי סייבר</li>
+        <li>ניתוח סיכוני סייבר וקידום מדד נתונים לתכנון רציפות תפקודית</li>
+        <li>ניהול משבר סייבר</li>
+      </ul>
+      <p style="font-size:13px; color:var(--muted); margin-top:-6px;">כל תהליכי המדידה ילוו בתורות עבודה סדורות שיותאמו להנחיות יה"ב.</p>
+
+      <div class="highlight-box">
+        <strong>שיתוף פעולה עם יחידת CIO הממשלתי</strong>
+        גם יחידת ה-CIO עושה שימוש במערכת זו לאיסוף נתונים מהמנמ"רים. ריכוז נתוני תקשוב וסייבר במערכת אחת מייצר תמונה מלאה של מוכנות המערכות, מקדם מבט הוליסטי, שיתופי פעולה בין-משרדיים, ניהול סיכונים משותף והמשכיות עסקית.
+      </div>
+
+      <div class="info-cards">
+        <div class="info-card">
+          <div class="ic-icon">🎯</div>
+          <div class="ic-title">דשבורדים אמפיריים</div>
+          <div class="ic-sub">תוכנית עבודה, תקצוב ותעדוף</div>
+        </div>
+        <div class="info-card">
+          <div class="ic-icon">🔗</div>
+          <div class="ic-title">תלויות בין-משרדיות</div>
+          <div class="ic-sub">תמונה רוחבית של נכסים</div>
+        </div>
+        <div class="info-card">
+          <div class="ic-icon">⚡</div>
+          <div class="ic-title">ציד יריבים ואירועים</div>
+          <div class="ic-sub">שליפת נתונים מהירה בזמן אמת</div>
+        </div>
+      </div>
+
+      <p>בהמשך השנה, יה"ב תקדם <strong>פעילות הסברה והטמעה</strong> — הצלחתה מותנית בשיתוף הפעולה של המשרדים בהזנת הנתונים ובשימוש במערכת לצרכי תכנון וניהול מערכי ההגנה.</p>
+    </div>
+    <div class="article-hero-image">
+      <img src="https://skyagent-artifacts.skywork.ai/image/4b6a6e81-142e-454a-bbc6-ce4311f7d461/c5744280-a8df-432c-8ee1-aed656c994e9/prod_agent_4b6a6e81-142e-454a-bbc6-ce4311f7d461/article2_risk_2.png" alt="פלטפורמה לניהול סיכונים" />
+    </div>
+  </article>
+</section>
+
+<!-- ===== ARTICLE 3 — STANDALONE ===== -->
+<section id="article3" class="hero-section">
+  <div class="section-label">
+    <span class="article-number">3</span> הגנת הפרטיות
+  </div>
+  <article class="article-hero article-hero--flipped">
+    <div class="article-hero-image">
+      <img src="https://skyagent-artifacts.skywork.ai/image/4b6a6e81-142e-454a-bbc6-ce4311f7d461/2d9c45ed-192d-4439-a420-23c296cc6ee1/prod_agent_4b6a6e81-142e-454a-bbc6-ce4311f7d461/article3_dpo_new_2.png" alt="ממונה הגנת הפרטיות ואיש אבטחת מידע בשיתוף פעולה" />
+    </div>
+    <div class="article-hero-content">
+      <span class="art-category purple">🛡️ הגנת הפרטיות</span>
+      <h1>קבלו את ה-DPO — שחקן דיגיטלי חדש<br>בשולחן הממשלתי</h1>
+      <p class="lead">עם כניסתו לתוקף של תיקון 13 לחוק הגנת הפרטיות, הצטרף לשולחן הניהול הדיגיטלי שחקן מפתח: ממונה הגנת הפרטיות (DPO). הוא אינו עוד פונקציה רגולטורית — אלא שותף אסטרטגי ממדרגה ראשונה, שנועד להוביל את השמירה על הזכות לפרטיות תוך שילוב הגנת פרטיות והגנת סייבר גם יחד.</p>
+
+      <p>ה-DPO כפוף ישירות למנכ"ל או סמנכ"ל, ומשמש כסמכות המקצועית הבכירה ומוקד הידע לנושאי פרטיות. במגזר הציבורי, בניגוד לפרטי — <strong>כל גוף מחויב במינוי</strong>, שכן הגופים הממשלתיים מחזיקים במידע הרגיש ביותר על אזרחי ישראל. ה-DPO הוא המצפן הארגוני שמבטיח שהציפייה הציבורית תתממש.</p>
+
+      <p><strong>תחומי האחריות המרכזיים של ה-DPO:</strong></p>
+      <ul class="checklist">
+        <li>בניית תוכנית בקרה שוטפת לעמידה בהוראות הדין והוצאתה לפועל</li>
+        <li>וידוא קיומם ואכיפתם של נוהלי אבטחת מידע ומסמכי מדיניות בהתאם לתקנות הגנת הפרטיות (אבטחת מידע)</li>
+        <li>הטמעת <strong>Privacy by Design &amp; Default</strong> בפרויקטים החל מהשלבים הראשוניים</li>
+        <li>טיפול בפניות אזרחים בנוגע למידע אישי המוחזק במאגרי המשרד</li>
+        <li>איש הקשר הרשמי מול הרשות להגנת הפרטיות</li>
+      </ul>
+
+      <div class="highlight-box">
+        <strong>איך עובדים ביחד — 3 כללי זהב</strong>
+        <ul class="checklist" style="margin-top:10px;">
+          <li><strong>שיח שוטף:</strong> הגדירו פגישות עבודה תקופתיות קבועות — מפו יחד את האתגרים ובנו תוכנית עבודה משותפת. שתפו את ה-DPO בנהלי אבטחת המידע, כדי לגבש נהלים שעומדים הן בדרישות הדין והן בצרכי השטח.</li>
+          <li><strong>Privacy by Design:</strong> כשפונים אליכם לאישור אבטחה לפרויקט חדש — בדקו: האם התקיימה כבר התייעצות עם ה-DPO? שילוב מוקדם מאפשר להטמיע טכנולוגיות מגינות פרטיות (PETs) כחלק אינטגרלי מהפרויקט.</li>
+          <li><strong>ברגע האמת:</strong> בהתרחשות אירוע סייבר או חשש לדליפת מידע — עדכנו את ה-DPO מיידית. בעוד אתם מנהלים את המישור הטכני והפורנזי, ה-DPO מבצע הערכת נזק לזכויות התושבים ובוחן חובת דיווח לרשות להגנת הפרטיות.</li>
+        </ul>
+      </div>
+
+      <p style="font-size:13.5px; color:var(--muted); border-top:1px solid var(--border); padding-top:14px; margin-top:6px;">ככל ששיתוף הפעולה ביניכם יהיה הדוק יותר — הארגון לא יהיה רק מאובטח ומוגן, אלא יזכה בנכס היקר ביותר של המגזר הציבורי: <strong style="color:var(--white)">אמון הציבור</strong>. / עו"ד אפרת ברגמן ספיר, ממונה על הגנת הפרטיות, היחידה להגנת הסייבר בממשלה</p>
+    </div>
+  </article>
+</section>
+
+<!-- ===== ARTICLE 4 — THREAT (FULL WIDTH) ===== -->
+<section id="article4" class="threat-section">
+  <div class="section-label">
+    <span class="article-number">4</span> מודיעין איומים
+  </div>
+  <article class="article-threat">
+    <div class="threat-top">
+      <div class="threat-content">
+        <span class="art-category red">🔍 מחקר ואיומים</span>
+        <h2>מודיעין מעשי ישירות למשרדכם<br>חזית המחקר</h2>
+        <p class="lead">צוות המחקר והתגובה (IR) של יה"ב פועל ללא הרף לאיתור איומים מתקדמים על הסקטור הממשלתי, ולאחרונה אף הקים בלוג מחקר ייעודי לשיתוף תובנות עם מנהלי האבטחה.</p>
+        <p>בחודשים האחרונים נחשפו שני קמפיינים משמעותיים הדורשים את תשומת לבכם המיידית. הממצאים כוללים IOCs וחוקי YARA אשר כבר שותפו עמכם דרך ה-SOC הממשלתי לצורך איתור וציד ממוקד.</p>
+        <p>אנו קוראים לכם לעיין לעומק במאמרים המלאים שפרסמנו ולוודא את יישום ההמלצות במשרדכם בהקדם האפשרי.</p>
+      </div>
+      <div class="threat-image">
+        <img src="https://skyagent-artifacts.skywork.ai/image/4b6a6e81-142e-454a-bbc6-ce4311f7d461/9f3a144e-e2e1-4da3-a1a0-508511a3a48c/prod_agent_4b6a6e81-142e-454a-bbc6-ce4311f7d461/article4_threat_2.png" alt="מחקר ומודיעין איומים" />
+      </div>
+    </div>
+    <div class="campaign-grid">
+      <div class="campaign-card">
+        <h3>⚠ SpearSpecter</h3>
+        <p><strong style="color:#fff">מבצע ריגול — APT42 (משמרות המהפכה האיראנית)</strong><br>קמפיין ממוקד בבכירים בישראל באמצעות הנדסה חברתית דרך וואטסאפ. התוקפים התחזו לגורמים לגיטימיים ושלחו קובץ PDF מזויף שהפעיל את נוזקת <strong style="color:#ffa0a0">TAMECAT</strong>.</p>
+        <p>הנוזקה פועלת בשקט — מדליפה מסמכים, צילומי מסך ופרטי גישה לאורך זמן.</p>
+        <span class="threat-tag">APT42</span>
+        <span class="threat-tag">הנדסה חברתית</span>
+        <span class="threat-tag">TAMECAT</span>
+        <span class="threat-tag">ריגול</span>
+      </div>
+      <div class="campaign-card blue">
+        <h3>⚡ ShadowCaptcha</h3>
+        <p><strong style="color:#fff">השתלטות על אתרי WordPress לגיטימיים</strong><br>התוקפים השתלטו על אתרי WordPress ועל גבי מסכי CAPTCHA מזויפים הטעו גולשים להתקין נוזקות. מדובר בוקטור רחב שמוביל לכריית קריפטו, גניבת מידע ואף תוכנות כופר.</p>
+        <p>וקטור זה מהווה סכנה מיוחדת לעובדי ממשלה הגולשים ממחשבי עבודה לאתרים חיצוניים.</p>
+        <span class="threat-tag blue">WordPress</span>
+        <span class="threat-tag blue">Fake CAPTCHA</span>
+        <span class="threat-tag blue">כופרה</span>
+        <span class="threat-tag blue">כריית קריפטו</span>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- ===== ARTICLE 5 — TRAINING ===== -->
+<section id="article5" class="training-section">
+  <div class="section-label">
+    <span class="article-number">5</span> פיתוח מקצועי
+  </div>
+  <article class="article-training">
+    <div class="training-content">
+      <span class="art-category cyan">🎓 הכשרות ופורומים</span>
+      <h2>פיתוח הון אנושי בסייבר בממשלה<br>קורסים והדרכות קרובות</h2>
+      <p class="lead">אנו ביה"ב ממשיכים לייצר עבורכם ועבור הצוותים שלכם פלטפורמות לשיתוף ידע והתמקצעות. לפניכם תאריכי ההכשרות והמפגשים הקרובים:</p>
+
+      <div class="training-events">
+        <div class="event-row">
+          <div class="event-date">10–11<br>יוני</div>
+          <div class="event-info">
+            <h4>אימון ייעודי למתודולוגים בסייבר</h4>
+            <p>הכשרה מקצועית לעומק למתודולוגי הסייבר בממשלה — יומיים אינטנסיביים</p>
+          </div>
+        </div>
+        <div class="event-row">
+          <div class="event-date">17<br>יוני</div>
+          <div class="event-info">
+            <h4>מפגש פורום ממוני הגנת הסייבר</h4>
+            <p>פורום מקצועי לממוני הגנת הסייבר — שיתוף ידע ואתגרים משותפים</p>
+          </div>
+        </div>
+        <div class="event-row">
+          <div class="event-date">8<br>יולי</div>
+          <div class="event-info">
+            <h4>פורום AI וענן עם מומחה הענן משה פרברי</h4>
+            <p>כיצד בינה מלאכותית ופתרונות ענן משפיעים על אבטחת המידע הממשלתית</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-banner">
+        <div class="icon">🚀</div>
+        <p>
+          <strong>בקרוב - מחזורים נוספים לקורסי הדגל ביה&quot;ב</strong><br>
+          יפתחו בקרוב המחזורים הבאים של <strong>קורס AI</strong> ו<strong>קורס ממוני סייבר</strong> — אל תפספסו!
+        </p>
+      </div>
+      <p style="margin-top:18px; font-size:14.5px; color:var(--teal); font-weight:600; border-right:3px solid var(--teal); padding-right:12px;">📩 לפרטים נוספים והרשמה להכשרות פנו למנחה המשרד</p>
+    </div>
+    <div class="training-image">
+      <img src="https://skyagent-artifacts.skywork.ai/image/4b6a6e81-142e-454a-bbc6-ce4311f7d461/e60e696a-ed6d-4872-a153-a8a1e3e4ed48/prod_agent_4b6a6e81-142e-454a-bbc6-ce4311f7d461/article5_training_kotel_2.png" alt="הכשרות מקצועיות בסייבר ממשלתי — הכותל המערבי" />
+    </div>
+  </article>
+</section>
+
+<!-- ===== LOOKING AHEAD SECTION ===== -->
+<section class="hero-section" style="padding:60px 0;">
+  <div class="section-label">
+    <span class="article-number" style="background:linear-gradient(135deg,#00c2b4,#38d9e8);">→</span> מבט קדימה
+  </div>
+  <article style="max-width:880px; margin:0 auto; padding:0 40px;">
+    <span class="art-category cyan">🔭 אסטרטגיה</span>
+    <h2 style="font-size:1.9rem; margin:12px 0 16px; color:var(--white);">מבט לעתיד</h2>
+    <p style="color:var(--light); font-size:1rem; line-height:1.8; margin-bottom:28px; border-right:3px solid var(--teal); padding-right:16px;">העשייה ביה"ב אינה מסתיימת בפרויקטים של היום. לצד הפעילות השוטפת, מקודמים בימים אלו מהלכים אסטרטגיים, יכולות חדשות ותהליכים רוחביים שנועדו לחזק את המוכנות, ההגנה והחוסן של המגזר הממשלתי. לפניכם הנושאים המרכזיים שנמצאים על שולחן העבודה שלנו לקראת התקופה הקרובה.</p>
+    <div style="display:grid; gap:14px;">
+      <div style="display:flex; gap:18px; align-items:flex-start; padding:20px 24px; background:var(--mid); border-radius:12px; border-right:4px solid var(--teal);">
+        <div style="font-size:1.4rem; font-weight:800; color:var(--teal); min-width:28px; line-height:1.6;">1</div>
+        <p style="margin:0; color:var(--light); line-height:1.75; font-size:0.97rem;">פיתוח אמצעי הגנה על פלטפורמת וורקספייס ועולמות הבינה המלאכותית</p>
+      </div>
+      <div style="display:flex; gap:18px; align-items:flex-start; padding:20px 24px; background:var(--mid); border-radius:12px; border-right:4px solid var(--teal);">
+        <div style="font-size:1.4rem; font-weight:800; color:var(--teal); min-width:28px; line-height:1.6;">2</div>
+        <p style="margin:0; color:var(--light); line-height:1.75; font-size:0.97rem;">פריסת תשתית כלי IR לתגובה, מניעה וטיפול מהיר באירועי סייבר</p>
+      </div>
+      <div style="display:flex; gap:18px; align-items:flex-start; padding:20px 24px; background:var(--mid); border-radius:12px; border-right:4px solid var(--teal);">
+        <div style="font-size:1.4rem; font-weight:800; color:var(--teal); min-width:28px; line-height:1.6;">3</div>
+        <p style="margin:0; color:var(--light); line-height:1.75; font-size:0.97rem;">המשך עדכון ההנחיות בהתאם להתקדמות הטמעת פלטפורמת וורקספייס ועולמות הבינה המלאכותית</p>
+      </div>
+      <div style="display:flex; gap:18px; align-items:flex-start; padding:20px 24px; background:var(--mid); border-radius:12px; border-right:4px solid var(--teal);">
+        <div style="font-size:1.4rem; font-weight:800; color:var(--teal); min-width:28px; line-height:1.6;">4</div>
+        <p style="margin:0; color:var(--light); line-height:1.75; font-size:0.97rem;">הטמעת מערכת המדידה בכל משרדי הממשלה ויחידות הסמך</p>
+      </div>
+    </div>
+    <div style="margin-top:32px; padding:24px 28px; background:linear-gradient(135deg, rgba(0,194,180,0.08), rgba(56,217,232,0.05)); border:1px solid rgba(0,194,180,0.25); border-radius:14px;">
+      <p style="color:var(--white); font-size:1rem; font-weight:700; margin-bottom:10px;">המגזין הזה נבנה ונכתב בשבילכם.</p>
+      <p style="color:var(--light); font-size:0.93rem; line-height:1.8; margin:0;">יה"ב פועלת מתוך שותפות עם המשרדים המונחים, ולכן נשמח לקבל מכם הצעות לנושאים, סוגיות מקצועיות, אתגרים וכאבים הדורשים מענה. התובנות מהשטח מסייעות לנו להתמקד בנושאים החשובים ביותר ולפתח מענים רלוונטיים לכלל הקהילה הממשלתית.</p>
+    </div>
+  </article>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="magazine-footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">יה<span>"</span>ב</div>
+      <div style="font-size:12px; color:var(--muted); margin-top:6px;">מגזין קהילת הסייבר הממשלתית</div>
+    </div>
+  </div>
+  <div class="footer-copy">© 2026 היחידה להגנת הסייבר בממשלה — יה"ב</div>
+</footer>
+</main>
+
+</body>
+</html>
